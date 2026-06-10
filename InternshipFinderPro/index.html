@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Finder — Поиск стажировок</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Internship <span>Finder</span></div>
+        <nav>
+            <a href="#hero">Главная</a>
+            <a href="#vacancies">Вакансии</a>
+            <a href="#companies">Компании</a>
+            <a href="#resume-builder">Конструктор резюме</a>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero-section">
+        <div class="hero-content">
+            <h1>Старт твоей карьеры здесь</h1>
+            <p>Современная платформа для поиска стажировок, прокачки навыков и создания идеального резюме.</p>
+            <div class="stats">
+                <div class="stat-item"><h3>120+</h3><p>Компаний</p></div>
+                <div class="stat-item"><h3>450+</h3><p>Вакансий</p></div>
+                <div class="stat-item"><h3>1500+</h3><p>Студентов устроено</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vacancies" class="section">
+        <h2 class="section-title">Каталог вакансий</h2>
+        
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Поиск по вакансиям или навыкам...">
+            <select id="filter-location">
+                <option value="all">Все города</option>
+                <option value="Москва">Москва</option>
+                <option value="Удаленно">Удаленно</option>
+            </select>
+        </div>
+
+        <div class="vacancies-layout">
+            <div class="vacancies-list" id="vacancies-list">
+                </div>
+
+            <aside class="skills-recommendations glass">
+                <h3>Востребованные навыки</h3>
+                <p>Выберите вакансию, чтобы увидеть рекомендации, или посмотрите общие тренды:</p>
+                <ul id="recommended-skills">
+                    <li>JavaScript / TypeScript</li>
+                    <li>React / Vue.js</li>
+                    <li>Python / Django</li>
+                    <li>Git & GitHub</li>
+                    <li>UI/UX Design (Figma)</li>
+                </ul>
+            </aside>
+        </div>
+    </section>
+
+    <section id="companies" class="section">
+        <h2 class="section-title">Топовые компании</h2>
+        <div class="companies-grid">
+            <div class="company-card glass">
+                <div class="company-rating">★ 4.9</div>
+                <h3>Сбер Tech</h3>
+                <p>Лидер цифровой трансформации. Ищем стажеров в команды разработки и аналитики.</p>
+                <span class="badge">12 вакансий</span>
+            </div>
+            <div class="company-card glass">
+                <div class="company-rating">★ 4.8</div>
+                <h3>Яндекс</h3>
+                <p>Создаем сервисы, которыми пользуются миллионы. Стажировки по 5 направлениям.</p>
+                <span class="badge">24 вакансии</span>
+            </div>
+            <div class="company-card glass">
+                <div class="company-rating">★ 4.7</div>
+                <h3>VK</h3>
+                <p>Развивай крупнейшую соцсеть и экосистему продуктов вместе с нами.</p>
+                <span class="badge">8 вакансий</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="resume-builder" class="section">
+        <h2 class="section-title">Конструктор резюме</h2>
+        <div class="resume-container">
+            <form id="resume-form" class="glass">
+                <h3>Заполните данные</h3>
+                <input type="text" id="res-name" placeholder="Имя и Фамилия" required>
+                <input type="email" id="res-email" placeholder="Email" required>
+                <input type="text" id="res-education" placeholder="ВУЗ, курс, специальность" required>
+                <input type="text" id="res-skills" placeholder="Ваши навыки (через запятую)" required>
+                <textarea id="res-exp" placeholder="Опыт работы или учебные проекты" rows="4"></textarea>
+                <button type="submit" class="btn">Сгенерировать резюме</button>
+            </form>
+
+            <div id="resume-preview" class="glass hidden">
+                <div class="preview-header">
+                    <h3 id="view-name">Иван Иванов</h3>
+                    <p id="view-email">ivan@example.com</p>
+                </div>
+                <div class="preview-body">
+                    <h4>Образование:</h4>
+                    <p id="view-education">-</p>
+                    <h4>Навыки:</h4>
+                    <div id="view-skills" class="skills-tags"></div>
+                    <h4>Опыт и проекты:</h4>
+                    <p id="view-exp">-</p>
+                </div>
+                <button class="btn btn-secondary" onclick="window.print()">Скачать PDF (Печать)</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="apply-modal" class="modal hidden">
+        <div class="modal-content glass">
+            <span class="close-btn">&times;</span>
+            <h2>Подача заявки</h2>
+            <p id="modal-vacancy-title">Вакансия</p>
+            <form id="apply-form">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="email" placeholder="Ваш Email" required>
+                <textarea placeholder="Сопроводительное письмо" rows="4" required></textarea>
+                <button type="submit" class="btn">Отправить отклик</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Internship Finder. Разработано для курсового проекта.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
